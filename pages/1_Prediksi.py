@@ -28,7 +28,10 @@ st.write("---")
 
 @st.cache_resource
 def load_models():
-    model_dir = '/content/drive/MyDrive/Penelitian/Penelitian/'
+    # Membaca folder 'model' dari dalam sistem GitHub
+    base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_dir = os.path.join(base_path, 'model')
+
     scA = joblib.load(os.path.join(model_dir, 'scaler_A.pkl'))
     scB = joblib.load(os.path.join(model_dir, 'scaler_B.pkl'))
     fdca_model = joblib.load(os.path.join(model_dir, 'fdca_model.pkl'))
